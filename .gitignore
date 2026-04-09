@@ -1,41 +1,23 @@
-# Common developer files
+node_modules
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+/.svelte-kit
+/build
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
 .env
 .env.*
-*.local
-*.log
-logs/
-node_modules/
-dist/
-build/
-coverage/
-.cache/
-.idea/
-.vscode/
-*.swp
-*.swo
+!.env.example
+!.env.test
 
-# macOS
-.DS_Store
-.AppleDouble
-.LSOverride
-Icon?
-._*
-.Spotlight-V100
-.Trashes
-
-# Windows
-Thumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-*.cab
-*.msi
-*.msix
-*.msm
-*.msp
-
-# Linux
-*~
-.fuse_hidden*
-.directory
-.Trash-*
-.nfs*
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
