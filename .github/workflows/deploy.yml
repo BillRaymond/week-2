@@ -27,14 +27,8 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
+      - name: Build dev container image
+        run: docker build -t week-2-devcontainer -f .devcontainer/Dockerfile .devcontainer
 
       - name: Determine base path
         id: base_path
@@ -47,10 +41,20 @@ jobs:
             echo "value=/$repo_name" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Build site
+      - name: Install dependencies, check, and build site in dev container
         env:
           BASE_PATH: ${{ steps.base_path.outputs.value }}
-        run: npm run build
+        run: |
+          docker run --rm \
+            -e CI=true \
+            -e GITHUB_ACTIONS=true \
+            -e GITHUB_REPOSITORY \
+            -e GITHUB_REPOSITORY_OWNER \
+            -e BASE_PATH \
+            -v "$PWD:/workspace" \
+            -w /workspace \
+            week-2-devcontainer \
+            bash -lc "npm ci && npm run check && npm run build"
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v4

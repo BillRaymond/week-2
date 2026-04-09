@@ -1,6 +1,6 @@
 # Week 2 Website
 
-This repo is now set up as a static SvelteKit site with Tailwind CSS, a Docker-based VS Code Dev Container, and a GitHub Pages deployment workflow.
+This repo is set up as a static SvelteKit site with Tailwind CSS, a Docker-based VS Code Dev Container, and a GitHub Pages deployment workflow.
 
 ## Open In The Dev Container
 
@@ -14,11 +14,23 @@ This repo is now set up as a static SvelteKit site with Tailwind CSS, a Docker-b
 npm run dev
 ```
 
+The app runs on port `5173` in the dev container, with preview available on `4173`.
+
 ## Build For Production
 
 ```sh
 npm run build
 ```
+
+## GitHub Actions And Pages
+
+Pushes to `main` trigger `.github/workflows/deploy.yml`.
+
+The workflow now:
+
+- builds the same Docker image defined in `.devcontainer/Dockerfile`
+- runs `npm ci`, `npm run check`, and `npm run build` inside that container
+- deploys the generated `build/` output to GitHub Pages
 
 For GitHub Pages, the workflow automatically builds with the correct base path for either:
 
